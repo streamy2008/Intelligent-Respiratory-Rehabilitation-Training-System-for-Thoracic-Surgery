@@ -13,7 +13,8 @@ import {
   Check,
   Zap,
   TrendingUp,
-  FileCheck
+  FileCheck,
+  Printer
 } from 'lucide-react';
 import { 
   ResponsiveContainer, 
@@ -26,6 +27,7 @@ import {
 } from 'recharts';
 import { PrescriptionEditorModal } from './PrescriptionEditorModal';
 import { AiSummaryModal } from './AiSummaryModal';
+import { PdfReportModal } from './PdfReportModal';
 
 interface DoctorDashboardProps {
   patients: Patient[];
@@ -50,6 +52,7 @@ export const DoctorDashboard: React.FC<DoctorDashboardProps> = ({
   const [selectedPhase, setSelectedPhase] = useState<string>('all');
   const [editingPatient, setEditingPatient] = useState<Patient | null>(null);
   const [summaryPatient, setSummaryPatient] = useState<Patient | null>(null);
+  const [reportPatient, setReportPatient] = useState<Patient | null>(null);
 
   const filteredPatients = patients.filter((p) => {
     const matchesSearch = p.name.includes(searchQuery) || p.bedNumber.includes(searchQuery) || p.surgeryType.includes(searchQuery);
@@ -222,13 +225,13 @@ export const DoctorDashboard: React.FC<DoctorDashboardProps> = ({
                 </div>
 
                 {/* Quick Action Buttons */}
-                <div className="mt-3 flex space-x-1.5 pt-2 border-t border-slate-100">
+                <div className="mt-3 flex space-x-1 pt-2 border-t border-slate-100">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       setEditingPatient(p);
                     }}
-                    className="flex-1 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-800 rounded-lg text-[11px] font-bold flex items-center justify-center space-x-1"
+                    className="flex-1 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-800 rounded-lg text-[11px] font-bold flex items-center justify-center space-x-1 cursor-pointer"
                   >
                     <Edit3 className="w-3 h-3" />
                     <span>改处方</span>
@@ -238,10 +241,20 @@ export const DoctorDashboard: React.FC<DoctorDashboardProps> = ({
                       e.stopPropagation();
                       setSummaryPatient(p);
                     }}
-                    className="flex-1 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-800 rounded-lg text-[11px] font-bold flex items-center justify-center space-x-1"
+                    className="flex-1 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-800 rounded-lg text-[11px] font-bold flex items-center justify-center space-x-1 cursor-pointer"
                   >
                     <Sparkles className="w-3 h-3" />
-                    <span>生成小结</span>
+                    <span>小结</span>
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setReportPatient(p);
+                    }}
+                    className="flex-1 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 rounded-lg text-[11px] font-bold flex items-center justify-center space-x-1 cursor-pointer"
+                  >
+                    <Printer className="w-3 h-3" />
+                    <span>PDF报告</span>
                   </button>
                 </div>
               </div>
@@ -268,13 +281,23 @@ export const DoctorDashboard: React.FC<DoctorDashboardProps> = ({
               </p>
             </div>
 
-            <button
-              onClick={() => setSummaryPatient(activePatient)}
-              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-md shadow-purple-600/20"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>智能生成此类患者 EMR 临床小结</span>
-            </button>
+            <div className="flex items-center space-x-2">
+              <button
+                onClick={() => setSummaryPatient(activePatient)}
+                className="bg-purple-600 hover:bg-purple-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-xs cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>智能小结</span>
+              </button>
+
+              <button
+                onClick={() => setReportPatient(activePatient)}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-xs cursor-pointer"
+              >
+                <Printer className="w-4 h-4" />
+                <span>导出 PDF 总结报告</span>
+              </button>
+            </div>
           </div>
 
           {/* Recharts Area Chart */}
@@ -287,8 +310,8 @@ export const DoctorDashboard: React.FC<DoctorDashboardProps> = ({
                     <stop offset="95%" stopColor="#0d9488" stopOpacity={0.0} />
                   </linearGradient>
                   <linearGradient id="mepGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0284c7" stopOpacity={0.8} />
-                    <stop offset="95%" stopColor="#0284c7" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#38904a" stopOpacity={0.8} />
+                    <stop offset="95%" stopColor="#38904a" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
@@ -296,7 +319,7 @@ export const DoctorDashboard: React.FC<DoctorDashboardProps> = ({
                 <YAxis unit=" cmH₂O" tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Area type="monotone" dataKey="mip" name="实测吸气压 (MIP)" stroke="#0d9488" fillOpacity={1} fill="url(#mipGrad)" />
-                <Area type="monotone" dataKey="mep" name="实测呼气压 (MEP)" stroke="#0284c7" fillOpacity={1} fill="url(#mepGrad)" />
+                <Area type="monotone" dataKey="mep" name="实测呼气压 (MEP)" stroke="#38904a" fillOpacity={1} fill="url(#mepGrad)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -322,6 +345,16 @@ export const DoctorDashboard: React.FC<DoctorDashboardProps> = ({
           isOpen={!!summaryPatient}
           onClose={() => setSummaryPatient(null)}
           patient={summaryPatient}
+          sessions={sessions}
+        />
+      )}
+
+      {/* PDF Report Modal */}
+      {reportPatient && (
+        <PdfReportModal
+          isOpen={!!reportPatient}
+          onClose={() => setReportPatient(null)}
+          patient={reportPatient}
           sessions={sessions}
         />
       )}

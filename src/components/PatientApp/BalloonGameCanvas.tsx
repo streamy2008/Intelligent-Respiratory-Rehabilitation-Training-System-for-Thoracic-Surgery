@@ -86,18 +86,18 @@ export const BalloonGameCanvas: React.FC<BalloonGameCanvasProps> = ({
       // Envelope shadow/glow
       ctx.beginPath();
       ctx.arc(0, 0, 38, 0, Math.PI * 2);
-      ctx.fillStyle = '#0284c7';
+      ctx.fillStyle = '#38904a';
       ctx.fill();
 
       // Inner stripes
       ctx.beginPath();
       ctx.arc(-10, 0, 34, 0, Math.PI * 2);
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = '#6ebb7a';
       ctx.fill();
 
       ctx.beginPath();
       ctx.arc(10, 0, 34, 0, Math.PI * 2);
-      ctx.fillStyle = '#0284c7';
+      ctx.fillStyle = '#38904a';
       ctx.fill();
 
       // Basket Ropes

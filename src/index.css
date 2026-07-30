@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif CN', 'Songti SC', 'SimSun', serif, system-ui;
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif CN', 'Songti SC', 'SimSun', serif, system-ui;
+
+  --color-blue-50: #f2f9f3;
+  --color-blue-100: #e2f2e5;
+  --color-blue-200: #c5e6cb;
+  --color-blue-300: #9dd4a6;
+  --color-blue-400: #6ebb7a;
+  --color-blue-500: #49a25b;
+  --color-blue-600: #38904a;
+  --color-blue-700: #2d733c;
+  --color-blue-800: #275c32;
+  --color-blue-900: #214c2b;
+  --color-blue-950: #0f2916;
+}
+
+body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, span, div, a {
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif CN', 'Songti SC', 'SimSun', serif, system-ui !important;
+}
+

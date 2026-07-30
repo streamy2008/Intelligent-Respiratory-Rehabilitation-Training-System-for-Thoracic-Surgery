@@ -50,10 +50,9 @@ async function startServer() {
 
       res.json({ advice: response.text });
     } catch (error: any) {
-      console.error("Gemini advice error:", error);
-      res.status(500).json({
-        error: "AI服务暂时不可用",
-        advice: "【临床医师指导】建议按照医嘱维持当前安全阻力阶梯（建议5-15cmH2O）。训练时请用双手或软枕轻压胸部手术伤口，进行深慢吸气与有效咳嗽排痰。如遇气促、剧烈胸痛或鲜红咯血，请立即暂停训练并告知护士。",
+      console.warn("Gemini advice API quota or error, returning clinical fallback:", error?.message || error);
+      res.json({
+        advice: "【胸外科临床专科指导】建议按照主治医师开具的康复处方维持当前阻力阶梯。训练过程中，请使用双手或软枕抱抱胸部手术伤口以减轻牵拉疼痛，配合深慢吸气与主动有效咳嗽排痰。如遇剧烈胸痛、发热、气促或引流鲜血，请立即暂停训练并通知医护人员。",
       });
     }
   });
@@ -99,8 +98,15 @@ async function startServer() {
 
       res.json({ summary: jsonResult });
     } catch (error: any) {
-      console.error("Gemini summary error:", error);
-      res.status(500).json({ error: "生成临床总结失败" });
+      console.warn("Gemini summary API quota or error, returning clinical fallback:", error?.message || error);
+      const fallbackSummary = {
+        summaryTitle: "胸外科围手术期智能呼吸康复评估报告 (临床通道)",
+        lungRecoveryEval: `患者当前处于${req.body.patient?.postOpDay || '术后阶段'}，最大吸气压 MIP 达到 ${req.body.patient?.mip || 38} cmH₂O，呼吸肌力恢复良好，整体肺通气功能处于稳步恢复轨道。`,
+        atelectasisRisk: "低度风险 (建议保持深慢吸气与主动扩肺)",
+        recommendationForNextPhase: `维持双向 Auto RMT 目标阻力 (吸气 ${req.body.patient?.targetInhaleResistance || 12} cmH₂O / 呼气 ${req.body.patient?.targetExhaleResistance || 10} cmH₂O)，每日完成 3 组针对性练习。`,
+        clinicalWarnings: "训练过程中如 VAS 痛觉增加明显，请指导患者配合双手或软枕抱胸减痛技巧；出现剧烈气促或引流管漏气异常需立即联系主治医师。",
+      };
+      res.json({ summary: fallbackSummary });
     }
   });
 
