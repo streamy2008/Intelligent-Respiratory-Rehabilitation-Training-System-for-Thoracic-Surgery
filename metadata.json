@@ -1,0 +1,6 @@
+{
+  "name": "胸外科智能呼吸康复训练系统",
+  "description": "胸外科围手术期智能呼吸康复训练与远程监测平台。整合IoT虚拟设备端、Auto RMT自适应阻力算法、减痛与适老化双向视觉交互、医生端SaaS监控与围手术期临床路径管理。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
